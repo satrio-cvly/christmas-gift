@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Christmas Gift For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- PAGE 1: Aurora -> Red Gift Box with Yellow Ribbon (5x7 glyph point-cloud style) -->
+  <section id="intro-stage" class="stage intro-stage" aria-label="Pembuka kado natal">
+    <canvas id="intro-canvas" class="glyph-canvas"></canvas>
+
+    <!-- Invisible accessible hit target centered on the gift box -->
+    <button
+      id="gift-hitbox"
+      class="gift-hitbox"
+      type="button"
+      aria-label="Buka kotak kado merah"
+      disabled
+    ></button>
+
+    <div class="intro-hud">
+      <p id="gift-hint" class="gift-hint"></p>
+    </div>
+
+    <button id="skip-intro-btn" class="corner-link skip-intro-btn" type="button" title="Ulang animasi aurora">
+      ↺ Replay
+    </button>
+  </section>
+
+  <!-- MAIN SCROLL EXPERIENCE (unlocked after opening the gift box) -->
+  <main id="gift-content" class="gift-content" aria-hidden="true">
+    <!-- PAGE 2: 3D Point-Cloud Christmas Tree -->
+    <section id="tree-stage" class="stage tree-stage" aria-label="Pohon Natal 3D">
+      <canvas id="tree-canvas" class="glyph-canvas"></canvas>
+      <div class="tree-gold-glow" aria-hidden="true"></div>
+      <button
+        id="tree-gold-toggle"
+        class="tree-gold-toggle"
+        type="button"
+        aria-label="Buat pohon Natal berwarna emas dan bercahaya"
+        aria-pressed="false"
+        title="Klik pohon untuk membuatnya berkilau"
+      ></button>
+
+      <div class="tree-top-bar">
+        <p id="tree-caption" class="tree-caption"></p>
+      </div>
+
+      <div class="tree-controls" role="toolbar" aria-label="Kontrol animasi pohon natal">
+        <button id="btn-back-gift" class="ctrl-btn" type="button" title="Kembali ke kado">
+          ← Kado
+        </button>
+        <button id="btn-replay-tree" class="ctrl-btn" type="button" title="Ulang animasi (R)">
+          ↺ Replay
+        </button>
+        <button id="btn-pause-tree" class="ctrl-btn" type="button" title="Jeda / Lanjut (Space)">
+          ❚❚ Pause
+        </button>
+        <button id="btn-music" class="ctrl-btn" type="button" title="Jeda / lanjutkan lagu" aria-pressed="true">
+          ♪ Lagu
+        </button>
+      </div>
+
+      <a id="scroll-down-cue" class="scroll-cue" href="#memories-stage">
+        <span id="scroll-hint-text"></span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- PAGE 3: Center Note + Left & Right Polaroid Photo Frames -->
+    <section id="memories-stage" class="memories-stage" aria-label="Catatan dan foto polaroid">
+      <!-- Ambient soft snow & aurora glow background -->
+      <canvas id="snow-overlay" class="snow-overlay" aria-hidden="true"></canvas>
+      <div class="memories-aurora-glow" aria-hidden="true"></div>
+
+      <div class="memories-layout">
+        <!-- Left Polaroid Column -->
+        <aside id="polaroid-left" class="polaroid-col polaroid-col-left" aria-label="Foto polaroid kiri"></aside>
+
+        <!-- Center Note Card -->
+        <article class="note-card reveal">
+          <div class="note-corner note-corner-tl" aria-hidden="true"></div>
+          <div class="note-corner note-corner-tr" aria-hidden="true"></div>
+          <div class="note-corner note-corner-bl" aria-hidden="true"></div>
+          <div class="note-corner note-corner-br" aria-hidden="true"></div>
+
+          <header class="note-header">
+            <span class="note-ornament" aria-hidden="true">✦ ─ ❄ ─ ✦</span>
+            <p id="note-eyebrow" class="note-eyebrow"></p>
+            <h1 id="note-title" class="note-title"></h1>
+            <p id="note-date" class="note-date"></p>
+          </header>
+
+          <div class="note-body">
+            <p id="note-greeting" class="note-greeting"></p>
+            <div id="note-paragraphs" class="note-paragraphs"></div>
+          </div>
+
+          <footer class="note-footer">
+            <p id="note-closing" class="note-closing"></p>
+            <p id="note-signature" class="note-signature"></p>
+          </footer>
+        </article>
+
+        <!-- Right Polaroid Column -->
+        <aside id="polaroid-right" class="polaroid-col polaroid-col-right" aria-label="Foto polaroid kanan"></aside>
+      </div>
+
+      <a class="back-top-link" href="#tree-stage">↑ Kembali ke pohon natal</a>
+    </section>
+  </main>
+
+  <!-- Hidden file input reused for Polaroid click-to-upload -->
+  <input id="polaroid-file-input" type="file" accept="image/*" hidden />
+
+  <script src="config.js"></script>
+  <script src="glyphs.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
